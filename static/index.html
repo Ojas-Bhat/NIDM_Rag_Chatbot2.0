@@ -44,18 +44,94 @@
     .prose ol { list-style-type: decimal; padding-left: 1.25rem; margin-bottom: 0.5rem; }
     .prose strong { color: inherit; font-weight: 600; }
     .custom-scroll::-webkit-scrollbar { width: 6px; }
-    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     .dark .custom-scroll::-webkit-scrollbar-thumb { background: #475569; }
   </style>
 </head>
 <body class="h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans transition-colors duration-200">
 
-  <div class="flex h-screen overflow-hidden">
-    <!-- SIDEBAR -->
+  <!-- ===== LOGIN OVERLAY ===== -->
+  <div id="login-overlay" class="fixed inset-0 z-50 bg-slate-50 dark:bg-slate-950 flex items-center justify-center">
+    <div class="w-full max-w-md p-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl p-8 border border-slate-200 dark:border-slate-800">
+        <div class="text-center mb-6">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-brand-600 to-sky-400 flex items-center justify-center mx-auto mb-3 text-white shadow-md shadow-brand-500/20">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Sign In</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Welcome back to NIDM Disaster Hub</p>
+        </div>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Email</label>
+            <input type="email" id="login-email" required placeholder="you@example.org"
+              class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
+            <input type="password" id="login-password" required placeholder="••••••••"
+              class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+          </div>
+          <div id="login-error" class="hidden text-xs text-red-500 bg-red-50 dark:bg-red-900/20 px-3 py-2 rounded-lg border border-red-100 dark:border-red-800"></div>
+          <button type="submit"
+            class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl transition shadow-sm">
+            Sign In
+          </button>
+        </form>
+
+        <div class="text-center mt-3">
+          <a href="#" id="show-signup-link" class="text-brand-600 dark:text-brand-400 text-sm hover:underline">
+            Don't have an account? Create a free account →
+          </a>
+        </div>
+
+        <!-- ==== SIGN‑UP PANEL (hidden until clicked) ==== -->
+        <div id="signup-panel" class="hidden mt-6">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white text-center">Create Account</h3>
+          <form id="signup-form" class="space-y-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
+              <input type="text" id="signup-name" required
+                class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Email</label>
+              <input type="email" id="signup-email" required placeholder="you@example.org"
+                class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
+              <input type="password" id="signup-password" required
+                class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Confirm Password</label>
+              <input type="password" id="signup-confirm" required
+                class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            </div>
+            <div class="mt-2">
+              <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Admin Invite Code (optional)</label>
+              <input type="text" id="signup-invite" placeholder="Enter invite code"
+                class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            </div>
+            <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-xl transition shadow-sm">
+              Sign Up
+            </button>
+            <button type="button" id="back-to-login" class="w-full py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl transition shadow-sm hover:bg-slate-200 dark:hover:bg-slate-700">
+              Already have an account? Sign In
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN APP (hidden until login) ==== -->
+  <div id="main-app" class="hidden flex h-screen overflow-hidden">
+    <!-- ===== SIDEBAR ==== -->
     <aside class="w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between z-20">
       <div>
-        <!-- Logo Header -->
         <div class="h-16 flex items-center px-6 gap-3 border-b border-slate-200 dark:border-slate-800">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-sky-400 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
             <i class="fa-solid fa-shield-halved text-lg"></i>
@@ -66,30 +142,23 @@
           </div>
         </div>
 
-        <!-- Navigation Tabs -->
         <nav class="p-4 space-y-1">
           <button onclick="switchTab('chat')" id="nav-chat" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400">
-            <i class="fa-regular fa-message w-5 text-center"></i>
-            <span>AI Assistant</span>
+            <i class="fa-regular fa-message w-5 text-center"></i><span>AI Assistant</span>
           </button>
           <button onclick="switchTab('documents')" id="nav-documents" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60">
-            <i class="fa-regular fa-folder-open w-5 text-center"></i>
-            <span>Knowledge Base</span>
+            <i class="fa-regular fa-folder-open w-5 text-center"></i><span>Knowledge Base</span>
           </button>
-          <button onclick="switchTab('upload')" id="nav-upload" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60">
-            <i class="fa-solid fa-cloud-arrow-up w-5 text-center"></i>
-            <span>Upload Reports</span>
+          <button onclick="switchTab('upload')" id="nav-upload" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60" id="admin-upload-tab">
+            <i class="fa-solid fa-cloud-arrow-up w-5 text-center"></i><span>Upload Reports</span>
           </button>
           <button onclick="switchTab('analytics')" id="nav-analytics" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60">
-            <i class="fa-solid fa-chart-pie w-5 text-center"></i>
-            <span>Analytics & Health</span>
+            <i class="fa-solid fa-chart-pie w-5 text-center"></i><span>Analytics & Health</span>
           </button>
         </nav>
       </div>
 
-      <!-- Footer Info & Theme Toggle -->
       <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-        <!-- Live System Status Badge -->
         <div id="system-health-badge" class="flex items-center justify-between px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-xl text-xs text-emerald-700 dark:text-emerald-400">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -98,84 +167,81 @@
           <span class="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60">Ready</span>
         </div>
 
+        <div id="role-badge" class="px-3 py-2 rounded-xl border bg-white/50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-700 text-xs font-bold text-center"></div>
+
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
           <span>Dark Mode</span>
           <button onclick="toggleTheme()" class="w-10 h-6 bg-slate-200 dark:bg-slate-700 rounded-full p-1 transition-colors relative flex items-center">
             <div id="theme-knob" class="w-4 h-4 bg-white rounded-full shadow-sm transform transition-transform"></div>
           </button>
         </div>
+
+        <div class="mt-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <button onclick="logout()" class="w-full py-2 px-4 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-800/40 text-red-600 dark:text-red-400 text-xs font-medium rounded-lg transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-sign-out-alt"></i> Sign Out
+          </button>
+        </div>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT AREA -->
+    <!-- ==== MAIN CONTENT ==== -->
     <main class="flex-1 flex flex-col h-full overflow-hidden bg-slate-50 dark:bg-slate-950">
-
-      <!-- ==================== TAB 1: CHAT ASSISTANT ==================== -->
+      <!-- ==== TAB: CHAT ==== -->
       <section id="tab-chat" class="flex-1 flex flex-col h-full overflow-hidden">
-        <!-- Chat Header -->
         <header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur px-8 flex items-center justify-between">
           <div>
             <h2 class="font-bold text-slate-800 dark:text-slate-100 text-base">Disaster Research Assistant</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Grounding responses via Hybrid FAISS + BM25 + Reranked Context</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Hybrid FAISS + BM25 + Reranked Context</p>
           </div>
           <button onclick="clearChat()" class="text-xs px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
             <i class="fa-solid fa-rotate-right mr-1.5"></i> Clear Chat
           </button>
         </header>
 
-        <!-- Chat Scrollable Body -->
         <div id="chat-messages" class="flex-1 overflow-y-auto custom-scroll p-6 md:p-8 space-y-6">
-          <!-- Initial Welcome Card -->
           <div id="welcome-message" class="max-w-3xl mx-auto my-6 text-center">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-500/10 dark:bg-brand-400/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-3xl mb-4">
-              <i class="fa-solid fa-brain"></i>
-            </div>
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-500/10 dark:bg-brand-400/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-3xl mb-4"><i class="fa-solid fa-brain"></i></div>
             <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Welcome to NIDM Disaster Intelligence</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 max-w-lg mx-auto mb-6">
-              Query official disaster reports, damage assessments, cyclone mitigation plans, and disaster response guidelines.
-            </p>
-            <!-- Prompt suggestions -->
+            <p class="text-sm text-slate-600 dark:text-slate-400 max-w-lg mx-auto mb-6">Query official disaster reports and damage assessments.</p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-w-xl mx-auto text-left">
-              <button onclick="askPrompt('What is the definition and causes of a cyclone?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">
-                🌪️ What is the definition and causes of a cyclone?
+              <button onclick="askPrompt('What causes cyclones to form?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">
+                🌪️ What causes cyclones?
               </button>
-              <button onclick="askPrompt('What is storm surge and what is its main impact?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">
-                🌊 What is storm surge and what is its main impact?
+              <button onclick="askPrompt('What is storm surge and its impact?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">
+                🌊 What is storm surge?
               </button>
-              <button onclick="askPrompt('Which coast of India is more vulnerable to cyclones and why?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">
-                📍 Which coast of India is more vulnerable to cyclones?
+              <button onclick="askPrompt('Which coast of India is more vulnerable to cyclones?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">
+                📍 Vulnerable coast?
               </button>
-              <button onclick="askPrompt('What are key cyclone preparedness and recovery measures?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">
-                🛡️ What are key cyclone preparedness measures?
+              <button onclick="askPrompt('What are cyclone preparedness measures?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">
+                🛡️ Preparedness measures
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Chat Input Bar -->
         <div class="p-4 md:p-6 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
           <form onsubmit="handleSend(event)" class="max-w-4xl mx-auto relative flex items-center">
-            <input id="user-input" type="text" placeholder="Ask anything regarding disaster management, cyclone warnings, flood mitigation..." 
+            <input id="user-input" type="text" placeholder="Ask about cyclones, floods, disaster preparedness..."
               class="w-full pl-5 pr-28 py-3.5 bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 rounded-2xl text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 transition shadow-sm">
             <button type="submit" id="send-btn" class="absolute right-2 px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white font-medium text-xs rounded-xl transition flex items-center gap-1.5 shadow-sm">
-              <span>Send</span>
-              <i class="fa-solid fa-arrow-up text-[11px]"></i>
+              <span>Send</span><i class="fa-solid fa-arrow-up text-[11px]"></i>
             </button>
           </form>
-          <p class="text-[11px] text-center text-slate-400 mt-2">Answers are derived strictly from your indexed disaster documents via semantic citations.</p>
         </div>
       </section>
 
-      <!-- ==================== TAB 2: KNOWLEDGE BASE ==================== -->
+      <!-- ==== TAB: DOCUMENTS ==== -->
       <section id="tab-documents" class="flex-1 overflow-y-auto custom-scroll p-8 hidden">
         <div class="max-w-5xl mx-auto space-y-6">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Knowledge Base Documents</h2>
-              <p class="text-sm text-slate-500 dark:text-slate-400">Indexed disaster management reports available for retrieval.</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Indexed disaster management reports.</p>
             </div>
             <div class="flex items-center gap-3">
-              <input type="text" id="doc-search" oninput="filterDocuments()" placeholder="Search documents..." class="px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <input type="text" id="doc-search" oninput="filterDocuments()" placeholder="Search documents..."
+                class="px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
               <button onclick="loadDocuments()" class="px-3 py-2 bg-slate-200 dark:bg-slate-800 rounded-xl text-xs font-medium hover:bg-slate-300 dark:hover:bg-slate-700 transition">
                 <i class="fa-solid fa-rotate-right"></i>
               </button>
@@ -187,16 +253,11 @@
               <table class="w-full text-left border-collapse text-sm">
                 <thead>
                   <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 text-xs uppercase font-semibold">
-                    <th class="py-3.5 px-6">Document Name</th>
-                    <th class="py-3.5 px-6">Category</th>
-                    <th class="py-3.5 px-6">Year</th>
-                    <th class="py-3.5 px-6">Ingested At</th>
+                    <th class="py-3.5 px-6">Document Name</th><th class="py-3.5 px-6">Category</th><th class="py-3.5 px-6">Year</th><th class="py-3.5 px-6">Ingested At</th>
                   </tr>
                 </thead>
                 <tbody id="documents-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/60 text-slate-700 dark:text-slate-300">
-                  <tr>
-                    <td colspan="4" class="text-center py-8 text-slate-400 text-xs">Loading documents...</td>
-                  </tr>
+                  <tr><td colspan="4" class="text-center py-8 text-slate-400 text-xs">Loading...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -204,22 +265,20 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 3: UPLOAD ==================== -->
+      <!-- ==== TAB: UPLOAD (ADMIN ONLY) ==== -->
       <section id="tab-upload" class="flex-1 overflow-y-auto custom-scroll p-8 hidden">
         <div class="max-w-2xl mx-auto space-y-6">
           <div>
             <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Upload Disaster Report</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Ingest new PDF files. The pipeline extracts text, runs OCR if needed, creates chunks, and rebuilds FAISS & BM25 indices.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Admin-only: Ingest new PDF reports into the knowledge base.</p>
           </div>
 
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-sm">
             <div id="drop-area" class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-10 text-center hover:border-brand-500 dark:hover:border-brand-500 transition cursor-pointer" onclick="document.getElementById('file-input').click()">
               <input type="file" id="file-input" accept=".pdf" class="hidden" onchange="handleFileSelect(this)">
-              <div class="w-14 h-14 mx-auto rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-2xl mb-4">
-                <i class="fa-solid fa-file-pdf"></i>
-              </div>
+              <div class="w-14 h-14 mx-auto rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-file-pdf"></i></div>
               <p class="font-semibold text-slate-800 dark:text-slate-200 text-sm mb-1">Click to select PDF or drag and drop</p>
-              <p class="text-xs text-slate-400">Disaster reports, manual guidelines, damage assessments (PDF up to 50MB)</p>
+              <p class="text-xs text-slate-400">PDF reports up to 50MB</p>
             </div>
 
             <div id="selected-file-card" class="mt-4 p-4 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between hidden">
@@ -230,76 +289,156 @@
                   <p id="file-size" class="text-[11px] text-slate-400"></p>
                 </div>
               </div>
+
               <button onclick="startUpload()" id="upload-btn" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-lg transition shadow-sm">
                 Upload & Ingest
               </button>
-            </div>
 
             <div id="upload-status" class="mt-4 text-xs font-medium text-center hidden"></div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 4: ANALYTICS & HEALTH ==================== -->
+      <!-- ==== TAB: ANALYTICS ==== -->
       <section id="tab-analytics" class="flex-1 overflow-y-auto custom-scroll p-8 hidden">
         <div class="max-w-5xl mx-auto space-y-6">
           <div>
             <h2 class="text-2xl font-bold text-slate-900 dark:text-white">System Analytics & Evaluation</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">RAG pipeline benchmarks, chunk inventory, and knowledge hub metrics.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">RAG benchmarks and knowledge hub metrics.</p>
           </div>
 
-          <!-- Top Stats Cards -->
           <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
               <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Chunks</p>
               <h3 id="stat-chunks" class="text-2xl font-bold text-slate-900 dark:text-white mt-1">—</h3>
-              <p class="text-[11px] text-slate-400 mt-1">Across all indexed documents</p>
             </div>
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
               <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Avg. Relevance</p>
               <h3 id="stat-relevance" class="text-2xl font-bold text-brand-600 dark:text-brand-400 mt-1">85%</h3>
-              <p class="text-[11px] text-emerald-500 mt-1"><i class="fa-solid fa-check mr-1"></i>High precision</p>
             </div>
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
               <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Avg. Faithfulness</p>
               <h3 id="stat-faithfulness" class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">90%</h3>
-              <p class="text-[11px] text-emerald-500 mt-1"><i class="fa-solid fa-shield mr-1"></i>Zero hallucinations</p>
             </div>
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
               <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Avg. Accuracy</p>
               <h3 id="stat-accuracy" class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">70%</h3>
-              <p class="text-[11px] text-slate-400 mt-1">Benchmark evaluated</p>
             </div>
           </div>
 
-          <!-- Charts Grid -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
               <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm mb-4">Disaster Category Distribution</h4>
-              <div class="h-64">
-                <canvas id="disasterChart"></canvas>
-              </div>
+              <div class="h-64"><canvas id="disasterChart"></canvas></div>
             </div>
+
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
               <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm mb-4">RAG Evaluation Metric Scores</h4>
-              <div class="h-64">
-                <canvas id="evalChart"></canvas>
-              </div>
+              <div class="h-64"><canvas id="evalChart"></canvas></div>
             </div>
           </div>
         </div>
       </section>
 
     </main>
-  </div>
 
-  <!-- SCRIPT -->
-  <script>
-    let currentTab = 'chat';
-    let documentsList = [];
-    let selectedFile = null;
+    <!-- ==== SCRIPT ==== -->
+    <script>
+      const TOKEN_KEY = 'nidm_auth_token';
+      let currentTab = 'chat';
+      let documentsList = [];
+      let selectedFile = null;
+      let currentUser = null;
 
-    // --- TAB SWITCHING ---
+      // ---------- AUTH ----------
+      async function initAuth() {
+        const token = localStorage.getItem(TOKEN_KEY);
+        const overlay = document.getElementById('login-overlay');
+        const app = document.getElementById('main-app');
+
+        if (!token) {
+          overlay.classList.remove('hidden');
+          app.classList.add('hidden');
+          return;
+        }
+
+        try {
+          const res = await fetch('/api/v1/me', {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          if (!res.ok) throw new Error('Session expired');
+          currentUser = await res.json();
+          overlay.classList.add('hidden');
+          app.classList.remove('hidden');
+          updateRoleUI(currentUser.role);
+          switchTab('chat');
+        } catch (err) {
+          localStorage.removeItem(TOKEN_KEY);
+          overlay.classList.remove('hidden');
+          app.classList.add('hidden');
+        }
+      } catch (err) {
+        localStorage.removeItem(TOKEN_KEY);
+        overlay.classList.remove('hidden');
+        app.classList.add('hidden');
+      }
+    }
+
+    function updateRoleUI(role) {
+      const badge = document.getElementById('role-badge');
+      const adminTab = document.getElementById('admin-upload-tab');
+      badge.textContent = role;
+      badge.className = role === 'Admin'
+        ? "px-3 py-2 rounded-xl border bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-xs font-bold text-center text-emerald-700 dark:text-emerald-400"
+        : "px-3 py-2 rounded-xl border bg-brand-50 dark:bg-brand-950/40 border-brand-200 dark:border-brand-800 text-xs font-bold text-center text-brand-700 dark:text-brand-400";
+      adminTab.style.display = role === 'Admin' ? '' : 'none';
+      if (currentTab === 'upload' && role !== 'Admin') switchTab('chat');
+    }
+
+    document.getElementById('login-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const errDiv = document.getElementById('login-error');
+      try {
+        const res = await fetch('/api/v1/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        if (!res.ok) throw new Error('Invalid email or password');
+        const data = await res.json();
+        localStorage.setItem(TOKEN_KEY, data.token);
+        currentUser = { email, role: data.role, name: data.name };
+        document.getElementById('login-overlay').classList.add('hidden');
+        document.getElementById('main-app').classList.remove('hidden');
+        updateRoleUI(data.role);
+        switchTab('chat');
+      } catch (err) {
+        errDiv.classList.remove('hidden');
+        errDiv.textContent = err.message;
+      }
+    };
+
+    async function logout() {
+      const token = localStorage.getItem(TOKEN_KEY);
+      if (token) {
+        await fetch('/api/v1/logout', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}` }
+        });
+      }
+      localStorage.removeItem(TOKEN_KEY);
+      currentUser = null;
+      location.reload();
+    }
+
+    function authHeaders() {
+      const token = localStorage.getItem(TOKEN_KEY);
+      return token ? { Authorization: `Bearer ${token}` } : {};
+    }
+
+    // ---------- TABS ----------
     function switchTab(tab) {
       currentTab = tab;
       ['chat', 'documents', 'upload', 'analytics'].forEach(t => {
@@ -317,7 +456,7 @@
       if (tab === 'analytics') loadAnalytics();
     }
 
-    // --- THEME TOGGLE ---
+    // ---------- THEME ----------
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
       document.getElementById('theme-knob').style.transform = isDark ? 'translateX(16px)' : 'translateX(0px)';
@@ -328,42 +467,34 @@
       document.getElementById('theme-knob').style.transform = 'translateX(16px)';
     }
 
-    // --- CHAT INTERACTION ---
+    // ---------- CHAT ----------
     async function handleSend(e) {
       if (e) e.preventDefault();
       const input = document.getElementById('user-input');
       const question = input.value.trim();
       if (!question) return;
-
-      // Hide initial welcome
-      const welcome = document.getElementById('welcome-message');
-      if (welcome) welcome.style.display = 'none';
-
-      // Append User message
+      document.getElementById('welcome-message').style.display = 'none';
       appendMessage('user', question);
       input.value = '';
-
-      // Add Loading message
       const loadingId = appendLoading();
 
       try {
-        const response = await fetch('/api/v1/query', {
+        const res = await fetch('/api/v1/query', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question: question, top_k: 5 })
+          headers: { 'Content-Type': 'application/json', ...authHeaders() },
+          body: JSON.stringify({ question, top_k: 5 })
         });
-
-        if (!response.ok) {
-          const err = await response.json().catch(() => ({ detail: 'Server Error' }));
-          throw new Error(err.detail || 'Failed to generate response');
+        if (!res.ok) {
+          if (res.status === 401) { logout(); return; }
+          const err = await res.json().catch(() => ({ detail: 'Server Error' }));
+          throw new Error(err.detail);
         }
-
-        const data = await response.json();
+        const data = await res.json();
         removeLoading(loadingId);
         appendMessage('assistant', data.answer, data.sources);
       } catch (err) {
         removeLoading(loadingId);
-        appendMessage('assistant', `⚠️ **Error:** ${err.message}. Make sure MongoDB is active and the index is built.`);
+        appendMessage('assistant', `⚠️ **Error:** ${err.message}`);
       }
     }
 
@@ -374,46 +505,38 @@
 
     function appendMessage(role, text, sources = []) {
       const container = document.getElementById('chat-messages');
-      const msgDiv = document.createElement('div');
-      msgDiv.className = `flex gap-4 max-w-3xl ${role === 'user' ? 'ml-auto justify-end' : 'mr-auto'} animate-fadeIn`;
-
-      const renderedHtml = marked.parse(text);
-
+      const div = document.createElement('div');
+      div.className = `flex gap-4 max-w-3xl ${role === 'user' ? 'ml-auto justify-end' : 'mr-auto'} animate-fadeIn`;
+      const html = marked.parse(text);
       if (role === 'user') {
-        msgDiv.innerHTML = `
-          <div class="bg-brand-600 text-white px-5 py-3 rounded-2xl rounded-tr-sm text-sm shadow-sm max-w-xl">
-            <p>${escapeHtml(text)}</p>
-          </div>
-        `;
+        div.innerHTML = `<div class="bg-brand-600 text-white px-5 py-3 rounded-2xl rounded-tr-sm text-sm shadow-sm max-w-xl">${escapeHtml(text)}</div>`;
       } else {
-        let sourcesHtml = '';
-        if (sources && sources.length > 0) {
-          sourcesHtml = `
+        let srcHtml = '';
+        if (sources?.length) {
+          srcHtml = `
             <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700/60">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sources & References:</p>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sources:</p>
               <div class="flex flex-wrap gap-2">
                 ${sources.map(s => `
                   <div class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
-                    <span class="font-bold text-brand-600 dark:text-brand-400">${s.label || '[Doc]'}</span> ${escapeHtml(s.document || s.disaster || 'Source')}
-${s.similarity !== undefined ? `<span class="opacity-60 text-[10px]">(Score: ${s.similarity.toFixed(1)})</span>` : ''}                  </div>
-                `).join('')}
+                    <span class="font-bold text-brand-600 dark:text-brand-400">${s.label || '[Doc]'}</span> ${escapeHtml(s.document || s.source || 'Source')}
+                    ${s.similarity !== undefined ? `<span class="opacity-60 text-[10px]">(Score: ${s.similarity.toFixed(1)})</span>` : ''}
+                  </div>
+                `).join('')
               </div>
             </div>
           `;
         }
-
-        msgDiv.innerHTML = `
+        div.innerHTML = `
           <div class="w-8 h-8 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
             <i class="fa-solid fa-robot text-sm"></i>
           </div>
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-4 rounded-2xl rounded-tl-sm text-sm shadow-sm text-slate-800 dark:text-slate-200 max-w-2xl prose dark:prose-invert">
-            ${renderedHtml}
-            ${sourcesHtml}
+            ${html}
+            ${srcHtml}
           </div>
         `;
-      }
-
-      container.appendChild(msgDiv);
+      container.appendChild(div);
       container.scrollTop = container.scrollHeight;
     }
 
@@ -422,14 +545,14 @@ ${s.similarity !== undefined ? `<span class="opacity-60 text-[10px]">(Score: ${s
       const id = 'loading-' + Date.now();
       const div = document.createElement('div');
       div.id = id;
-      div.className = "flex gap-4 max-w-3xl mr-auto";
+      div.className = 'flex gap-4 max-w-3xl mr-auto';
       div.innerHTML = `
         <div class="w-8 h-8 rounded-xl bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0">
           <i class="fa-solid fa-robot text-sm"></i>
         </div>
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-5 py-3 rounded-2xl rounded-tl-sm text-sm text-slate-400 flex items-center gap-2">
           <i class="fa-solid fa-circle-notch fa-spin text-brand-500"></i>
-          <span>Retrieving & synthesizing disaster reports...</span>
+          <span>Retrieving disaster reports...</span>
         </div>
       `;
       container.appendChild(div);
@@ -446,40 +569,37 @@ ${s.similarity !== undefined ? `<span class="opacity-60 text-[10px]">(Score: ${s
       const container = document.getElementById('chat-messages');
       container.innerHTML = `
         <div id="welcome-message" class="max-w-3xl mx-auto my-6 text-center">
-          <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-500/10 dark:bg-brand-400/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-3xl mb-4">
-            <i class="fa-solid fa-brain"></i>
-          </div>
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-500/10 dark:bg-brand-400/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-3xl mb-4"><i class="fa-solid fa-brain"></i></div>
           <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Welcome to NIDM Disaster Intelligence</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-lg mx-auto mb-6">
-            Query official disaster reports, damage assessments, cyclone mitigation plans, and disaster response guidelines.
-          </p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-lg mx-auto mb-6">Query official disaster reports.</p>
         </div>
       `;
     }
 
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text;
-      return div.innerHTML;
+    function escapeHtml(t) {
+      const d = document.createElement('div');
+      d.textContent = t;
+      return d.innerHTML;
     }
 
-    // --- KNOWLEDGE BASE / DOCUMENTS ---
+    // ---------- DOCUMENTS ----------
     async function loadDocuments() {
       const tbody = document.getElementById('documents-tbody');
-      tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-slate-400 text-xs">Loading knowledge base...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-slate-400 text-xs">Loading...</td></tr>';
       try {
-        const res = await fetch('/api/v1/documents');
+        const res = await fetch('/api/v1/documents', { headers: authHeaders() });
+        if (res.status === 401) { logout(); return; }
         documentsList = await res.json();
-        renderDocumentsTable(documentsList);
+        renderDocuments(documentsList);
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="4" class="text-center py-8 text-red-500 text-xs">Failed to load documents: ${err.message}</td></tr>`;
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-red-500 text-xs">Failed: ' + err.message + '</td></tr>';
       }
     }
 
-    function renderDocumentsTable(docs) {
+    function renderDocuments(docs) {
       const tbody = document.getElementById('documents-tbody');
-      if (!docs || docs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-slate-400 text-xs">No documents indexed yet. Upload PDFs to get started.</td></tr>';
+      if (!docs?.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-slate-400 text-xs">No documents.&lt;/td>&lt;/tr>';
         return;
       }
       tbody.innerHTML = docs.map(d => `
@@ -500,16 +620,12 @@ ${s.similarity !== undefined ? `<span class="opacity-60 text-[10px]">(Score: ${s
 
     function filterDocuments() {
       const q = document.getElementById('doc-search').value.toLowerCase();
-      const filtered = documentsList.filter(d => 
-        (d.filename && d.filename.toLowerCase().includes(q)) ||
-        (d.disaster && d.disaster.toLowerCase().includes(q))
-      );
-      renderDocumentsTable(filtered);
+      renderDocuments(documentsList.filter(d => (d.filename || '').toLowerCase().includes(q) || (d.disaster || '').toLowerCase().includes(q)));
     }
 
-    // --- UPLOAD PIPELINE ---
+    // ---------- UPLOAD ----------
     function handleFileSelect(input) {
-      if (input.files && input.files[0]) {
+      if (input.files?.[0]) {
         selectedFile = input.files[0];
         document.getElementById('file-name').textContent = selectedFile.name;
         document.getElementById('file-size').textContent = `${(selectedFile.size / (1024 * 1024)).toFixed(2)} MB`;
@@ -519,11 +635,11 @@ ${s.similarity !== undefined ? `<span class="opacity-60 text-[10px]">(Score: ${s
 
     async function startUpload() {
       if (!selectedFile) return;
-      const statusDiv = document.getElementById('upload-status');
+      const status = document.getElementById('upload-status');
       const btn = document.getElementById('upload-btn');
-      statusDiv.classList.remove('hidden', 'text-red-500', 'text-emerald-500');
-      statusDiv.classList.add('text-brand-500');
-      statusDiv.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1.5"></i> Ingesting document & updating index...';
+      status.classList.remove('hidden', 'text-red-500', 'text-emerald-500');
+      status.classList.add('text-brand-500');
+      status.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1.5"></i> Uploading...';
       btn.disabled = true;
 
       const formData = new FormData();
@@ -532,112 +648,69 @@ ${s.similarity !== undefined ? `<span class="opacity-60 text-[10px]">(Score: ${s
       try {
         const res = await fetch('/api/v1/upload', {
           method: 'POST',
+          headers: authHeaders(),
           body: formData
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || 'Upload failed');
-
-        statusDiv.classList.remove('text-brand-500');
-        statusDiv.classList.add('text-emerald-500');
-        statusDiv.innerHTML = '✅ Document uploaded and background ingestion queued!';
+        if (res.status === 401 || res.status === 403) {
+          const err = await res.json().catch(() => ({ detail: 'Access denied' }));
+          throw new Error(err.detail);
+        }
+        if (!res.ok) throw new Error('Upload failed');
+        status.classList.remove('text-brand-500');
+        status.classList.add('text-emerald-500');
+        status.innerHTML = '✅ Uploaded & ingestion queued!';
         setTimeout(() => {
           document.getElementById('selected-file-card').classList.add('hidden');
-          statusDiv.classList.add('hidden');
+          status.classList.add('hidden');
           btn.disabled = false;
           selectedFile = null;
         }, 3500);
       } catch (err) {
-        statusDiv.classList.remove('text-brand-500');
-        statusDiv.classList.add('text-red-500');
-        statusDiv.innerHTML = `❌ Error: ${err.message}`;
+        status.classList.remove('text-brand-500');
+        status.classList.add('text-red-500');
+        status.innerHTML = `❌ ${err.message}`;
         btn.disabled = false;
       }
     }
 
-    // --- ANALYTICS & CHARTS ---
-    let disasterChartInstance = null;
-    let evalChartInstance = null;
-
+    // ---------- ANALYTICS ----------
+    let c1 = null, c2 = null;
     async function loadAnalytics() {
       try {
-        const res = await fetch('/api/v1/stats');
-        const stats = await res.json();
-        document.getElementById('stat-chunks').textContent = (stats.total_chunks || 0).toLocaleString();
-        document.getElementById('stat-relevance').textContent = `${Math.round((stats.avg_relevance || 0.85) * 100)}%`;
-        document.getElementById('stat-faithfulness').textContent = `${Math.round((stats.avg_faithfulness || 0.90) * 100)}%`;
-        document.getElementById('stat-accuracy').textContent = `${Math.round((stats.avg_accuracy || 0.70) * 100)}%`;
-
-        renderCharts(stats);
-      } catch (err) {
-        console.error('Failed to load stats', err);
-      }
+        const res = await fetch('/api/v1/stats', { headers: authHeaders() });
+        if (res.status === 401) { logout(); return; }
+        const s = await res.json();
+        document.getElementById('stat-chunks').textContent = (s.total_chunks || 0).toLocaleString();
+        document.getElementById('stat-relevance').textContent = `${Math.round((s.avg_relevance || 0.85) * 100)}%`;
+        document.getElementById('stat-faithfulness').textContent = `${Math.round((s.avg_faithfulness || 0.90) * 100)}%`;
+        document.getElementById('stat-accuracy').textContent = `${Math.round((s.avg_accuracy || 0.70) * 100)}%`;
+        drawCharts(s);
+      } catch (e) { console.error(e); }
     }
 
-    function renderCharts(stats) {
-      const isDark = document.documentElement.classList.contains('dark');
-      const textColor = isDark ? '#94a3b8' : '#64748b';
-
-      // 1. Disaster Doughnut Chart
+    function drawCharts(s) {
+      const dark = document.documentElement.classList.contains('dark');
+      const tc = dark ? '#94a3b8' : '#64748b';
       const ctx1 = document.getElementById('disasterChart').getContext('2d');
-      if (disasterChartInstance) disasterChartInstance.destroy();
-      disasterChartInstance = new Chart(ctx1, {
-        type: 'doughnut',
-        data: {
-          labels: ['Cyclone', 'Flood', 'Earthquake', 'Other'],
-          datasets: [{
-            data: [14, 4, 2, 2],
-            backgroundColor: ['#0284c7', '#2563eb', '#ea580c', '#94a3b8'],
-            borderWidth: 0
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { color: textColor, boxWidth: 12 } } }
-        }
-      });
-
-      // 2. Metrics Bar Chart
+      if (c1) c1.destroy();
+      c1 = new Chart(ctx1, { type: 'doughnut', data: { labels: ['Cyclone', 'Flood', 'Earthquake', 'Other'], datasets: [{ data: [14, 4, 2, 2], backgroundColor: ['#0284c7', '#2563eb', '#ea580c', '#94a3b8'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: tc, boxWidth: 12 } } } });
       const ctx2 = document.getElementById('evalChart').getContext('2d');
-      if (evalChartInstance) evalChartInstance.destroy();
-      evalChartInstance = new Chart(ctx2, {
-        type: 'bar',
-        data: {
-          labels: ['Relevance', 'Faithfulness', 'Accuracy'],
-          datasets: [{
-            label: 'Score',
-            data: [
-              stats.avg_relevance || 0.85,
-              stats.avg_faithfulness || 0.90,
-              stats.avg_accuracy || 0.70
-            ],
-            backgroundColor: ['#0284c7', '#10b981', '#6366f1'],
-            borderRadius: 8
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            y: { min: 0, max: 1.0, ticks: { color: textColor } },
-            x: { ticks: { color: textColor } }
-          },
-          plugins: { legend: { display: false } }
-        }
-      });
+      if (c2) c2.destroy();
+      c2 = new Chart(ctx2, { type: 'bar', data: { labels: ['Relevance', 'Faithfulness', 'Accuracy'], datasets: [{ label: 'Score', data: [s.avg_relevance || 0.85, s.avg_faithfulness || 0.90, s.avg_accuracy || 0.70], backgroundColor: ['#0284c7', '#10b981', '#6366f1'], borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 1, ticks: { color: tc } }, x: { ticks: { color: tc } } }, plugins: { legend: { display: false } } });
     }
 
-    // Health check on startup
-    fetch('/api/v1/health')
-      .then(res => res.json())
-      .then(data => {
-        document.getElementById('health-text').textContent = 'Backend Online';
-      })
-      .catch(() => {
-        const badge = document.getElementById('system-health-badge');
-        badge.className = "flex items-center justify-between px-3 py-2 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 rounded-xl text-xs text-red-700 dark:text-red-400";
-        document.getElementById('health-text').textContent = 'Backend Offline';
-      });
+    // ---------- BOOT ----------
+    document.addEventListener('DOMContentLoaded', () => {
+      initAuth();
+      fetch('/api/v1/health')
+        .then(r => r.json())
+        .then(d => { document.getElementById('health-text').textContent = 'Backend Online'; })
+        .catch(() => {
+          const b = document.getElementById('system-health-badge');
+          b.className = "flex items-center justify-between px-3 py-2 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 rounded-xl text-xs text-red-700 dark:text-red-400";
+          document.getElementById('health-text').textContent = 'Backend Offline';
+        });
+    });
   </script>
 </body>
 </html>
