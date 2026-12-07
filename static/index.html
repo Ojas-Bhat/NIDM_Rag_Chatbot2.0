@@ -380,7 +380,11 @@
       badge.className = role === 'Admin'
         ? "px-3 py-2 rounded-xl border bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-xs font-bold text-center text-emerald-700 dark:text-emerald-400"
         : "px-3 py-2 rounded-xl border bg-brand-50 dark:bg-brand-950/40 border-brand-200 dark:border-brand-800 text-xs font-bold text-center text-brand-700 dark:text-brand-400";
-      adminTab.style.display = role === 'Admin' ? '' : 'none';
+      
+      // Hide the Upload Reports button entirely for non-admins
+      adminTab.style.display = role === 'Admin' ? 'flex' : 'none';
+      
+      // If already on upload and not admin, kick them out
       if (currentTab === 'upload' && role !== 'Admin') switchTab('chat');
     }
 
@@ -462,7 +466,14 @@
     }
 
     // ---------- TABS ----------
+   
     function switchTab(tab) {
+      // BLOCK: Non-admin cannot access upload
+      if (tab === 'upload' && currentUser?.role !== 'Admin') {
+        alert('Upload Reports is restricted to Admin users.');
+        return;
+      }
+      
       currentTab = tab;
       ['chat', 'documents', 'upload', 'analytics'].forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
