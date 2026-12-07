@@ -5,7 +5,7 @@ import secrets
 import hashlib
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import List, Optional
+from typing import Optional
 
 from fastapi import FastAPI, UploadFile, File, HTTPException, BackgroundTasks, Depends, Header
 from fastapi.staticfiles import StaticFiles
@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from pymongo import MongoClient
 
-# Import your existing RAG pipeline
+# Import your existing RAG pipeline (also loads .env via cb.py -> load_dotenv())
 from cb import retrieve_relevant_chunks, generate_answer_async
 from datapop3 import process_pdf, build_indices, collection
 
@@ -36,7 +36,7 @@ mongo_client = MongoClient(MONGO_URI)
 db = mongo_client[DB_NAME]
 users_col = db["users"]
 sessions_col = db["sessions"]
-docs_col = db[COLL_NAME if (COLL_NAME := "documents") else "documents"]
+docs_col = db["documents"]
 
 # Indexes
 users_col.create_index("email", unique=True)
@@ -44,7 +44,7 @@ sessions_col.create_index("token", unique=True)
 sessions_col.create_index("expires_at", expireAfterSeconds=0)
 
 # ------------------------------
-# Password helpers (mirrors app.py)
+# Password helpers
 # ------------------------------
 def hash_password(password: str) -> dict:
     try:
@@ -88,7 +88,6 @@ def create_session(email: str, role: str) -> str:
     return token
 
 def get_current_user(authorization: Optional[str] = Header(None)):
-    """Return current user dict or None."""
     if not authorization or not authorization.startswith("Bearer "):
         return None
     token = authorization.split(" ", 1)[1]
@@ -125,6 +124,7 @@ def require_admin(user = Depends(get_current_user)):
 class QueryRequest(BaseModel):
     question: str
     top_k: int = 5
+
 class RegisterRequest(BaseModel):
     name: str
     email: str
@@ -154,6 +154,28 @@ async def login(req: LoginRequest):
         "role": user.get("role", "User"),
         "name": user.get("name", "User")
     }
+
+@app.post("/api/v1/register")
+async def register(req: RegisterRequest):
+    if req.password != req.confirm_password:
+        raise HTTPException(status_code=400, detail="Passwords do not match")
+
+    if users_col.find_one({"email": req.email.strip().lower()}):
+        raise HTTPException(status_code=409, detail="Email already registered")
+
+    admin_invite = os.getenv("ADMIN_INVITE_CODE")
+    role = "Admin" if (req.invite_code and req.invite_code == admin_invite) else "User"
+
+    pwd_hash = hash_password(req.password)
+    users_col.insert_one({
+        "name": req.name.strip(),
+        "email": req.email.strip().lower(),
+        "password": pwd_hash,
+        "role": role,
+        "created_at": datetime.utcnow().isoformat()
+    })
+
+    return {"message": "Account created successfully"}
 
 @app.get("/api/v1/me")
 async def me(user = Depends(get_current_user)):
@@ -243,31 +265,6 @@ async def stats(user = Depends(require_auth)):
         "avg_faithfulness": 0.90,
         "avg_accuracy": 0.70
     }
-@app.post("/api/v1/register")
-async def register(req: RegisterRequest):
-    # passwords must match
-    if req.password != req.confirm_password:
-        raise HTTPException(status_code=400, detail="Passwords do not match")
-
-    # email must be unique
-    if users_col.find_one({"email": req.email.strip().lower()}):
-        raise HTTPException(status_code=409, detail="Email already registered")
-
-    # admin gate: invite code must match the env variable
-    admin_invite = os.getenv("ADMIN_INVITE_CODE")
-    role = "Admin" if (req.invite_code and req.invite_code == admin_invite) else "User"
-
-    # hash and store
-    pwd_hash = hash_password(req.password)
-    users_col.insert_one({
-        "name": req.name.strip(),
-        "email": req.email.strip().lower(),
-        "password": pwd_hash,
-        "role": role,
-        "created_at": datetime.utcnow().isoformat()
-    })
-
-    return {"message": "Account created successfully"}
 
 if __name__ == "__main__":
     import uvicorn

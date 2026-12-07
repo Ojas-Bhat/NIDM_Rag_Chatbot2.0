@@ -25,13 +25,6 @@
               600: '#0369a1',
               700: '#075985',
               900: '#0c4a6e',
-            },
-            disaster: {
-              cyclone: '#0284c7',
-              flood: '#2563eb',
-              earthquake: '#ea580c',
-              drought: '#d97706',
-              fire: '#dc2626'
             }
           }
         }
@@ -40,9 +33,6 @@
   </script>
   <style>
     .prose p { margin-bottom: 0.5rem; }
-    .prose ul { list-style-type: disc; padding-left: 1.25rem; margin-bottom: 0.5rem; }
-    .prose ol { list-style-type: decimal; padding-left: 1.25rem; margin-bottom: 0.5rem; }
-    .prose strong { color: inherit; font-weight: 600; }
     .custom-scroll::-webkit-scrollbar { width: 6px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     .dark .custom-scroll::-webkit-scrollbar-thumb { background: #475569; }
@@ -50,86 +40,103 @@
 </head>
 <body class="h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans transition-colors duration-200">
 
-  <!-- ===== LOGIN OVERLAY ===== -->
+  <!-- ===== LOGIN / REGISTER OVERLAY ===== -->
   <div id="login-overlay" class="fixed inset-0 z-50 bg-slate-50 dark:bg-slate-950 flex items-center justify-center">
     <div class="w-full max-w-md p-6">
       <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl p-8 border border-slate-200 dark:border-slate-800">
-        <div class="text-center mb-6">
-          <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-brand-600 to-sky-400 flex items-center justify-center mx-auto mb-3 text-white shadow-md shadow-brand-500/20">
-            <i class="fa-solid fa-shield-halved"></i>
+        
+        <!-- === LOGIN FORM === -->
+        <div id="login-container">
+          <div class="text-center mb-6">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-brand-600 to-sky-400 flex items-center justify-center mx-auto mb-3 text-white shadow-md shadow-brand-500/20">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Sign In</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Welcome back to NIDM Disaster Hub</p>
           </div>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Sign In</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Welcome back to NIDM Disaster Hub</p>
+
+          <form id="login-form" class="space-y-4" onsubmit="handleLogin(event)">
+            <div>
+              <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Email</label>
+              <input type="email" id="login-email" required placeholder="you@example.org"
+                class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
+              <input type="password" id="login-password" required placeholder="••••••••"
+                class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            </div>
+            <div id="login-error" class="hidden text-xs text-red-500 bg-red-50 dark:bg-red-900/20 px-3 py-2 rounded-lg border border-red-100 dark:border-red-800"></div>
+            <button type="submit"
+              class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl transition shadow-sm">
+              Sign In
+            </button>
+          </form>
+
+          <div class="text-center mt-4">
+            <button onclick="toggleAuthMode('signup')" class="text-brand-600 dark:text-brand-400 text-sm font-medium hover:underline">
+              Don't have an account? Create a free account →
+            </button>
+          </div>
         </div>
 
-        <form id="login-form" class="space-y-4">
-          <div>
-            <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Email</label>
-            <input type="email" id="login-email" required placeholder="you@example.org"
-              class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+        <!-- === SIGN UP FORM (Initially Hidden) === -->
+        <div id="signup-container" class="hidden">
+          <div class="text-center mb-6">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center mx-auto mb-3 text-white shadow-md shadow-emerald-500/20">
+              <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Create Account</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Join NIDM Disaster Knowledge Hub</p>
           </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
-            <input type="password" id="login-password" required placeholder="••••••••"
-              class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
-          </div>
-          <div id="login-error" class="hidden text-xs text-red-500 bg-red-50 dark:bg-red-900/20 px-3 py-2 rounded-lg border border-red-100 dark:border-red-800"></div>
-          <button type="submit"
-            class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl transition shadow-sm">
-            Sign In
-          </button>
-        </form>
 
-        <div class="text-center mt-3">
-          <a href="#" id="show-signup-link" class="text-brand-600 dark:text-brand-400 text-sm hover:underline">
-            Don't have an account? Create a free account →
-          </a>
-        </div>
-
-        <!-- ==== SIGN‑UP PANEL (hidden until clicked) ==== -->
-        <div id="signup-panel" class="hidden mt-6">
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white text-center">Create Account</h3>
-          <form id="signup-form" class="space-y-3">
+          <form id="signup-form" class="space-y-3" onsubmit="handleRegister(event)">
             <div>
               <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
-              <input type="text" id="signup-name" required
-                class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <input type="text" id="signup-name" required placeholder="Alex Morgan"
+                class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Email</label>
               <input type="email" id="signup-email" required placeholder="you@example.org"
-                class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
-              <input type="password" id="signup-password" required
-                class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <input type="password" id="signup-password" required placeholder="••••••••"
+                class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Confirm Password</label>
-              <input type="password" id="signup-confirm" required
-                class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <input type="password" id="signup-confirm" required placeholder="••••••••"
+                class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
             </div>
-            <div class="mt-2">
-              <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Admin Invite Code (optional)</label>
-              <input type="text" id="signup-invite" placeholder="Enter invite code"
-                class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <div>
+              <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Admin Invite Code <span class="text-slate-400 font-normal">(optional)</span></label>
+              <input type="text" id="signup-invite" placeholder="Leave blank if regular user"
+                class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
             </div>
-            <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-xl transition shadow-sm">
+            <div id="signup-error" class="hidden text-xs text-red-500 bg-red-50 dark:bg-red-900/20 px-3 py-2 rounded-lg border border-red-100 dark:border-red-800"></div>
+            <button type="submit"
+              class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl transition shadow-sm mt-2">
               Sign Up
             </button>
-            <button type="button" id="back-to-login" class="w-full py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl transition shadow-sm hover:bg-slate-200 dark:hover:bg-slate-700">
-              Already have an account? Sign In
-            </button>
           </form>
+
+          <div class="text-center mt-4">
+            <button onclick="toggleAuthMode('login')" class="text-slate-600 dark:text-slate-400 text-sm font-medium hover:underline">
+              ← Already have an account? Sign In
+            </button>
+          </div>
         </div>
+
       </div>
     </div>
   </div>
 
-  <!-- ===== MAIN APP (hidden until login) ==== -->
+  <!-- ===== MAIN APP (hidden until login) ===== -->
   <div id="main-app" class="hidden flex h-screen overflow-hidden">
-    <!-- ===== SIDEBAR ==== -->
+    <!-- SIDEBAR -->
     <aside class="w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between z-20">
       <div>
         <div class="h-16 flex items-center px-6 gap-3 border-b border-slate-200 dark:border-slate-800">
@@ -160,22 +167,16 @@
 
       <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
         <div id="system-health-badge" class="flex items-center justify-between px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-xl text-xs text-emerald-700 dark:text-emerald-400">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span class="font-medium" id="health-text">RAG Engine Online</span>
-          </div>
+          <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span class="font-medium" id="health-text">RAG Engine Online</span></div>
           <span class="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60">Ready</span>
         </div>
-
         <div id="role-badge" class="px-3 py-2 rounded-xl border bg-white/50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-700 text-xs font-bold text-center"></div>
-
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
           <span>Dark Mode</span>
           <button onclick="toggleTheme()" class="w-10 h-6 bg-slate-200 dark:bg-slate-700 rounded-full p-1 transition-colors relative flex items-center">
             <div id="theme-knob" class="w-4 h-4 bg-white rounded-full shadow-sm transform transition-transform"></div>
           </button>
         </div>
-
         <div class="mt-2 pt-2 border-t border-slate-200 dark:border-slate-800">
           <button onclick="logout()" class="w-full py-2 px-4 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-800/40 text-red-600 dark:text-red-400 text-xs font-medium rounded-lg transition flex items-center justify-center gap-2">
             <i class="fa-solid fa-sign-out-alt"></i> Sign Out
@@ -184,9 +185,10 @@
       </div>
     </aside>
 
-    <!-- ==== MAIN CONTENT ==== -->
+    <!-- MAIN CONTENT -->
     <main class="flex-1 flex flex-col h-full overflow-hidden bg-slate-50 dark:bg-slate-950">
-      <!-- ==== TAB: CHAT ==== -->
+
+      <!-- TAB: CHAT -->
       <section id="tab-chat" class="flex-1 flex flex-col h-full overflow-hidden">
         <header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur px-8 flex items-center justify-between">
           <div>
@@ -197,29 +199,19 @@
             <i class="fa-solid fa-rotate-right mr-1.5"></i> Clear Chat
           </button>
         </header>
-
         <div id="chat-messages" class="flex-1 overflow-y-auto custom-scroll p-6 md:p-8 space-y-6">
           <div id="welcome-message" class="max-w-3xl mx-auto my-6 text-center">
             <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-500/10 dark:bg-brand-400/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-3xl mb-4"><i class="fa-solid fa-brain"></i></div>
             <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Welcome to NIDM Disaster Intelligence</h3>
             <p class="text-sm text-slate-600 dark:text-slate-400 max-w-lg mx-auto mb-6">Query official disaster reports and damage assessments.</p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-w-xl mx-auto text-left">
-              <button onclick="askPrompt('What causes cyclones to form?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">
-                🌪️ What causes cyclones?
-              </button>
-              <button onclick="askPrompt('What is storm surge and its impact?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">
-                🌊 What is storm surge?
-              </button>
-              <button onclick="askPrompt('Which coast of India is more vulnerable to cyclones?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">
-                📍 Vulnerable coast?
-              </button>
-              <button onclick="askPrompt('What are cyclone preparedness measures?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">
-                🛡️ Preparedness measures
-              </button>
+              <button onclick="askPrompt('What causes cyclones to form?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">🌪️ What causes cyclones?</button>
+              <button onclick="askPrompt('What is storm surge and its impact?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">🌊 What is storm surge?</button>
+              <button onclick="askPrompt('Which coast of India is more vulnerable to cyclones?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">📍 Vulnerable coast?</button>
+              <button onclick="askPrompt('What are cyclone preparedness measures?')" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 transition shadow-sm">🛡️ Preparedness measures</button>
             </div>
           </div>
         </div>
-
         <div class="p-4 md:p-6 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
           <form onsubmit="handleSend(event)" class="max-w-4xl mx-auto relative flex items-center">
             <input id="user-input" type="text" placeholder="Ask about cyclones, floods, disaster preparedness..."
@@ -231,7 +223,7 @@
         </div>
       </section>
 
-      <!-- ==== TAB: DOCUMENTS ==== -->
+      <!-- TAB: DOCUMENTS -->
       <section id="tab-documents" class="flex-1 overflow-y-auto custom-scroll p-8 hidden">
         <div class="max-w-5xl mx-auto space-y-6">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -247,7 +239,6 @@
               </button>
             </div>
           </div>
-
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-sm">
@@ -265,14 +256,13 @@
         </div>
       </section>
 
-      <!-- ==== TAB: UPLOAD (ADMIN ONLY) ==== -->
+      <!-- TAB: UPLOAD (ADMIN ONLY) -->
       <section id="tab-upload" class="flex-1 overflow-y-auto custom-scroll p-8 hidden">
         <div class="max-w-2xl mx-auto space-y-6">
           <div>
             <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Upload Disaster Report</h2>
             <p class="text-sm text-slate-500 dark:text-slate-400">Admin-only: Ingest new PDF reports into the knowledge base.</p>
           </div>
-
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-sm">
             <div id="drop-area" class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-10 text-center hover:border-brand-500 dark:hover:border-brand-500 transition cursor-pointer" onclick="document.getElementById('file-input').click()">
               <input type="file" id="file-input" accept=".pdf" class="hidden" onchange="handleFileSelect(this)">
@@ -280,33 +270,25 @@
               <p class="font-semibold text-slate-800 dark:text-slate-200 text-sm mb-1">Click to select PDF or drag and drop</p>
               <p class="text-xs text-slate-400">PDF reports up to 50MB</p>
             </div>
-
             <div id="selected-file-card" class="mt-4 p-4 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between hidden">
-              <div class="flex items-center gap-3">
-                <i class="fa-solid fa-file-pdf text-red-500 text-xl"></i>
-                <div>
-                  <p id="file-name" class="font-medium text-xs text-slate-800 dark:text-slate-200"></p>
-                  <p id="file-size" class="text-[11px] text-slate-400"></p>
-                </div>
-              </div>
-
-              <button onclick="startUpload()" id="upload-btn" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-lg transition shadow-sm">
-                Upload & Ingest
-              </button>
-
+              <div class="flex items-center gap-3"><i class="fa-solid fa-file-pdf text-red-500 text-xl"></i><div>
+                <p id="file-name" class="font-medium text-xs text-slate-800 dark:text-slate-200"></p>
+                <p id="file-size" class="text-[11px] text-slate-400"></p>
+              </div></div>
+              <button onclick="startUpload()" id="upload-btn" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-lg transition shadow-sm">Upload & Ingest</button>
+            </div>
             <div id="upload-status" class="mt-4 text-xs font-medium text-center hidden"></div>
           </div>
         </div>
       </section>
 
-      <!-- ==== TAB: ANALYTICS ==== -->
+      <!-- TAB: ANALYTICS -->
       <section id="tab-analytics" class="flex-1 overflow-y-auto custom-scroll p-8 hidden">
         <div class="max-w-5xl mx-auto space-y-6">
           <div>
             <h2 class="text-2xl font-bold text-slate-900 dark:text-white">System Analytics & Evaluation</h2>
             <p class="text-sm text-slate-500 dark:text-slate-400">RAG benchmarks and knowledge hub metrics.</p>
           </div>
-
           <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
               <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Chunks</p>
@@ -325,13 +307,11 @@
               <h3 id="stat-accuracy" class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">70%</h3>
             </div>
           </div>
-
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
               <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm mb-4">Disaster Category Distribution</h4>
               <div class="h-64"><canvas id="disasterChart"></canvas></div>
             </div>
-
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
               <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm mb-4">RAG Evaluation Metric Scores</h4>
               <div class="h-64"><canvas id="evalChart"></canvas></div>
@@ -341,42 +321,51 @@
       </section>
 
     </main>
+  </div>
 
-    <!-- ==== SCRIPT ==== -->
-    <script>
-      const TOKEN_KEY = 'nidm_auth_token';
-      let currentTab = 'chat';
-      let documentsList = [];
-      let selectedFile = null;
-      let currentUser = null;
+  <!-- ===== SCRIPT ===== -->
+  <script>
+    const TOKEN_KEY = 'nidm_auth_token';
+    let currentTab = 'chat';
+    let documentsList = [];
+    let selectedFile = null;
+    let currentUser = null;
 
-      // ---------- AUTH ----------
-      async function initAuth() {
-        const token = localStorage.getItem(TOKEN_KEY);
-        const overlay = document.getElementById('login-overlay');
-        const app = document.getElementById('main-app');
+    // Toggle between login and signup view
+    function toggleAuthMode(mode) {
+      const loginContainer = document.getElementById('login-container');
+      const signupContainer = document.getElementById('signup-container');
+      if (mode === 'signup') {
+        loginContainer.classList.add('hidden');
+        signupContainer.classList.remove('hidden');
+      } else {
+        signupContainer.classList.add('hidden');
+        loginContainer.classList.remove('hidden');
+      }
+    }
 
-        if (!token) {
-          overlay.classList.remove('hidden');
-          app.classList.add('hidden');
-          return;
-        }
+    // ---------- AUTH ----------
+    async function initAuth() {
+      const token = localStorage.getItem(TOKEN_KEY);
+      const overlay = document.getElementById('login-overlay');
+      const app = document.getElementById('main-app');
 
-        try {
-          const res = await fetch('/api/v1/me', {
-            headers: { Authorization: `Bearer ${token}` }
-          });
-          if (!res.ok) throw new Error('Session expired');
-          currentUser = await res.json();
-          overlay.classList.add('hidden');
-          app.classList.remove('hidden');
-          updateRoleUI(currentUser.role);
-          switchTab('chat');
-        } catch (err) {
-          localStorage.removeItem(TOKEN_KEY);
-          overlay.classList.remove('hidden');
-          app.classList.add('hidden');
-        }
+      if (!token) {
+        overlay.classList.remove('hidden');
+        app.classList.add('hidden');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/v1/me', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!res.ok) throw new Error('Session expired');
+        currentUser = await res.json();
+        overlay.classList.add('hidden');
+        app.classList.remove('hidden');
+        updateRoleUI(currentUser.role);
+        switchTab('chat');
       } catch (err) {
         localStorage.removeItem(TOKEN_KEY);
         overlay.classList.remove('hidden');
@@ -395,7 +384,7 @@
       if (currentTab === 'upload' && role !== 'Admin') switchTab('chat');
     }
 
-    document.getElementById('login-form').onsubmit = async (e) => {
+    async function handleLogin(e) {
       e.preventDefault();
       const email = document.getElementById('login-email').value;
       const password = document.getElementById('login-password').value;
@@ -418,7 +407,41 @@
         errDiv.classList.remove('hidden');
         errDiv.textContent = err.message;
       }
-    };
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim().toLowerCase();
+      const password = document.getElementById('signup-password').value;
+      const confirm_password = document.getElementById('signup-confirm').value;
+      const invite_code = document.getElementById('signup-invite').value.trim();
+      const errDiv = document.getElementById('signup-error');
+
+      if (password !== confirm_password) {
+        errDiv.classList.remove('hidden');
+        errDiv.textContent = "Passwords do not match";
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/v1/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password, confirm_password, invite_code })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Registration failed');
+
+        alert('Account created successfully! Please sign in.');
+        document.getElementById('signup-form').reset();
+        errDiv.classList.add('hidden');
+        toggleAuthMode('login');
+      } catch (err) {
+        errDiv.classList.remove('hidden');
+        errDiv.textContent = err.message;
+      }
+    }
 
     async function logout() {
       const token = localStorage.getItem(TOKEN_KEY);
@@ -477,7 +500,6 @@
       appendMessage('user', question);
       input.value = '';
       const loadingId = appendLoading();
-
       try {
         const res = await fetch('/api/v1/query', {
           method: 'POST',
@@ -513,29 +535,10 @@
       } else {
         let srcHtml = '';
         if (sources?.length) {
-          srcHtml = `
-            <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700/60">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sources:</p>
-              <div class="flex flex-wrap gap-2">
-                ${sources.map(s => `
-                  <div class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
-                    <span class="font-bold text-brand-600 dark:text-brand-400">${s.label || '[Doc]'}</span> ${escapeHtml(s.document || s.source || 'Source')}
-                    ${s.similarity !== undefined ? `<span class="opacity-60 text-[10px]">(Score: ${s.similarity.toFixed(1)})</span>` : ''}
-                  </div>
-                `).join('')
-              </div>
-            </div>
-          `;
+          srcHtml = `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700/60"><p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sources:</p><div class="flex flex-wrap gap-2">${sources.map(s => `<div class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"><span class="font-bold text-brand-600 dark:text-brand-400">${s.label || '[Doc]'}</span> ${escapeHtml(s.document || s.source || 'Source')}${s.similarity !== undefined ? `<span class="opacity-60 text-[10px]">(Score: ${s.similarity.toFixed(1)})</span>` : ''}</div>`).join('')}</div></div>`;
         }
-        div.innerHTML = `
-          <div class="w-8 h-8 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
-            <i class="fa-solid fa-robot text-sm"></i>
-          </div>
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-4 rounded-2xl rounded-tl-sm text-sm shadow-sm text-slate-800 dark:text-slate-200 max-w-2xl prose dark:prose-invert">
-            ${html}
-            ${srcHtml}
-          </div>
-        `;
+        div.innerHTML = `<div class="w-8 h-8 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-robot text-sm"></i></div><div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-4 rounded-2xl rounded-tl-sm text-sm shadow-sm text-slate-800 dark:text-slate-200 max-w-2xl prose dark:prose-invert">${html}${srcHtml}</div>`;
+      }
       container.appendChild(div);
       container.scrollTop = container.scrollHeight;
     }
@@ -545,42 +548,21 @@
       const id = 'loading-' + Date.now();
       const div = document.createElement('div');
       div.id = id;
-      div.className = 'flex gap-4 max-w-3xl mr-auto';
-      div.innerHTML = `
-        <div class="w-8 h-8 rounded-xl bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-robot text-sm"></i>
-        </div>
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-5 py-3 rounded-2xl rounded-tl-sm text-sm text-slate-400 flex items-center gap-2">
-          <i class="fa-solid fa-circle-notch fa-spin text-brand-500"></i>
-          <span>Retrieving disaster reports...</span>
-        </div>
-      `;
+      div.className = "flex gap-4 max-w-3xl mr-auto";
+      div.innerHTML = `<div class="w-8 h-8 rounded-xl bg-brand-500/10 text-brand-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-robot text-sm"></i></div><div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-5 py-3 rounded-2xl rounded-tl-sm text-sm text-slate-400 flex items-center gap-2"><i class="fa-solid fa-circle-notch fa-spin text-brand-500"></i><span>Retrieving disaster reports...</span></div>`;
       container.appendChild(div);
       container.scrollTop = container.scrollHeight;
       return id;
     }
 
-    function removeLoading(id) {
-      const el = document.getElementById(id);
-      if (el) el.remove();
-    }
+    function removeLoading(id) { const el = document.getElementById(id); if (el) el.remove(); }
 
     function clearChat() {
       const container = document.getElementById('chat-messages');
-      container.innerHTML = `
-        <div id="welcome-message" class="max-w-3xl mx-auto my-6 text-center">
-          <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-500/10 dark:bg-brand-400/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-3xl mb-4"><i class="fa-solid fa-brain"></i></div>
-          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Welcome to NIDM Disaster Intelligence</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-lg mx-auto mb-6">Query official disaster reports.</p>
-        </div>
-      `;
+      container.innerHTML = `<div id="welcome-message" class="max-w-3xl mx-auto my-6 text-center"><div class="w-16 h-16 mx-auto rounded-2xl bg-brand-500/10 dark:bg-brand-400/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-3xl mb-4"><i class="fa-solid fa-brain"></i></div><h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Welcome to NIDM Disaster Intelligence</h3><p class="text-sm text-slate-600 dark:text-slate-400 max-w-lg mx-auto mb-6">Query official disaster reports.</p></div>`;
     }
 
-    function escapeHtml(t) {
-      const d = document.createElement('div');
-      d.textContent = t;
-      return d.innerHTML;
-    }
+    function escapeHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 
     // ---------- DOCUMENTS ----------
     async function loadDocuments() {
@@ -592,26 +574,17 @@
         documentsList = await res.json();
         renderDocuments(documentsList);
       } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-red-500 text-xs">Failed: ' + err.message + '</td></tr>';
+        tbody.innerHTML = `<tr><td colspan="4" class="text-center py-8 text-red-500 text-xs">Failed: ${err.message}</td></tr>`;
       }
     }
 
     function renderDocuments(docs) {
       const tbody = document.getElementById('documents-tbody');
-      if (!docs?.length) {
-        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-slate-400 text-xs">No documents.&lt;/td>&lt;/tr>';
-        return;
-      }
+      if (!docs?.length) { tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-slate-400 text-xs">No documents.</td></tr>'; return; }
       tbody.innerHTML = docs.map(d => `
         <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition">
-          <td class="py-3 px-6 font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2">
-            <i class="fa-solid fa-file-pdf text-red-500"></i> ${escapeHtml(d.filename || 'Unknown')}
-          </td>
-          <td class="py-3 px-6">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 border border-brand-200 dark:border-brand-800">
-              ${escapeHtml(d.disaster || 'General')}
-            </span>
-          </td>
+          <td class="py-3 px-6 font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2"><i class="fa-solid fa-file-pdf text-red-500"></i> ${escapeHtml(d.filename || 'Unknown')}</td>
+          <td class="py-3 px-6"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 border border-brand-200 dark:border-brand-800">${escapeHtml(d.disaster || 'General')}</span></td>
           <td class="py-3 px-6 text-slate-500 dark:text-slate-400">${escapeHtml(String(d.year || 'N/A'))}</td>
           <td class="py-3 px-6 text-xs text-slate-400">${escapeHtml(d.uploaded_at || 'Indexed')}</td>
         </tr>
@@ -641,10 +614,8 @@
       status.classList.add('text-brand-500');
       status.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1.5"></i> Uploading...';
       btn.disabled = true;
-
       const formData = new FormData();
       formData.append('file', selectedFile);
-
       try {
         const res = await fetch('/api/v1/upload', {
           method: 'POST',
@@ -659,12 +630,7 @@
         status.classList.remove('text-brand-500');
         status.classList.add('text-emerald-500');
         status.innerHTML = '✅ Uploaded & ingestion queued!';
-        setTimeout(() => {
-          document.getElementById('selected-file-card').classList.add('hidden');
-          status.classList.add('hidden');
-          btn.disabled = false;
-          selectedFile = null;
-        }, 3500);
+        setTimeout(() => { document.getElementById('selected-file-card').classList.add('hidden'); status.classList.add('hidden'); btn.disabled = false; selectedFile = null; }, 3500);
       } catch (err) {
         status.classList.remove('text-brand-500');
         status.classList.add('text-red-500');
@@ -693,23 +659,20 @@
       const tc = dark ? '#94a3b8' : '#64748b';
       const ctx1 = document.getElementById('disasterChart').getContext('2d');
       if (c1) c1.destroy();
-      c1 = new Chart(ctx1, { type: 'doughnut', data: { labels: ['Cyclone', 'Flood', 'Earthquake', 'Other'], datasets: [{ data: [14, 4, 2, 2], backgroundColor: ['#0284c7', '#2563eb', '#ea580c', '#94a3b8'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: tc, boxWidth: 12 } } } });
+      c1 = new Chart(ctx1, { type: 'doughnut', data: { labels: ['Cyclone', 'Flood', 'Earthquake', 'Other'], datasets: [{ data: [14, 4, 2, 2], backgroundColor: ['#0284c7', '#2563eb', '#ea580c', '#94a3b8'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: tc, boxWidth: 12 } } } } });
       const ctx2 = document.getElementById('evalChart').getContext('2d');
       if (c2) c2.destroy();
-      c2 = new Chart(ctx2, { type: 'bar', data: { labels: ['Relevance', 'Faithfulness', 'Accuracy'], datasets: [{ label: 'Score', data: [s.avg_relevance || 0.85, s.avg_faithfulness || 0.90, s.avg_accuracy || 0.70], backgroundColor: ['#0284c7', '#10b981', '#6366f1'], borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 1, ticks: { color: tc } }, x: { ticks: { color: tc } } }, plugins: { legend: { display: false } } });
+      c2 = new Chart(ctx2, { type: 'bar', data: { labels: ['Relevance', 'Faithfulness', 'Accuracy'], datasets: [{ label: 'Score', data: [s.avg_relevance || 0.85, s.avg_faithfulness || 0.90, s.avg_accuracy || 0.70], backgroundColor: ['#0284c7', '#10b981', '#6366f1'], borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 1, ticks: { color: tc } }, x: { ticks: { color: tc } } }, plugins: { legend: { display: false } } } });
     }
 
     // ---------- BOOT ----------
     document.addEventListener('DOMContentLoaded', () => {
       initAuth();
-      fetch('/api/v1/health')
-        .then(r => r.json())
-        .then(d => { document.getElementById('health-text').textContent = 'Backend Online'; })
-        .catch(() => {
-          const b = document.getElementById('system-health-badge');
-          b.className = "flex items-center justify-between px-3 py-2 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 rounded-xl text-xs text-red-700 dark:text-red-400";
-          document.getElementById('health-text').textContent = 'Backend Offline';
-        });
+      fetch('/api/v1/health').then(r => r.json()).then(d => { document.getElementById('health-text').textContent = 'Backend Online'; }).catch(() => {
+        const b = document.getElementById('system-health-badge');
+        b.className = "flex items-center justify-between px-3 py-2 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 rounded-xl text-xs text-red-700 dark:text-red-400";
+        document.getElementById('health-text').textContent = 'Backend Offline';
+      });
     });
   </script>
 </body>
